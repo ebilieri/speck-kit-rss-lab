@@ -1,50 +1,70 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: 0.1.0 -> 0.2.0
+- Modified principles: N/A (principio novo adicionado)
+- Added sections: Nenhuma (principios existentes mantidos)
+- Removed sections: Nenhuma
+- Templates requiring updates: ✅ .specify/templates/plan-template.md (revisado, sem mudanca), ✅ .specify/templates/spec-template.md (revisado, sem mudanca), ✅ .specify/templates/tasks-template.md (revisado, sem mudanca)
+- Follow-up TODOs: TODO(RATIFICATION_DATE): data de ratificacao original nao informada
+-->
+# speck-kit-rss-lab Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Escopo Claro e Entregas Independentes
+Cada historia de usuario deve gerar valor por si so e ser testavel de forma
+independente. A implementacao MUST manter limites claros de escopo e evitar
+dependencias desnecessarias entre historias. Racional: facilita MVPs e
+validacao incremental.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Reprodutibilidade e Automacao
+Qualquer fluxo critico MUST ser executavel de forma reprodutivel (scripts,
+comandos documentados, ou tarefas). Racional: reduz ambiguidade e garante
+resultados consistentes entre ambientes.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Testes Guiados por Especificacao
+Se a especificacao exigir testes, eles MUST ser escritos antes da
+implementacao correspondente e devem falhar inicialmente. Se testes nao forem
+exigidos, o time SHOULD justificar a ausencia. Racional: garante confianca
+proporcional ao risco.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Observabilidade Basica
+Operacoes principais MUST registrar eventos relevantes (acao, resultado,
+erro). Logs devem evitar dados sensiveis. Racional: suporte a diagnostico e
+auditoria.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Mudancas Seguras e Versionamento
+Mudancas que quebram compatibilidade MUST ser explicitadas e versionadas. O
+projeto SHOULD seguir semver para comunicar impacto. Racional: previsibilidade
+para usuarios e mantenedores.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### VI. Clean Architecture e SOLID obrigatorios
+Todos os projetos MUST seguir Clean Architecture e os principios SOLID. As
+camadas devem manter dependencias direcionadas para o dominio e isolar
+detalhes de infraestrutura. Racional: modularidade, testabilidade e evolucao
+segura.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Requisitos de Qualidade
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- O codigo MUST manter clareza e simplicidade, evitando complexidade sem
+	justificativa.
+- Dependencias novas SHOULD ser minimizadas e justificadas no contexto da
+	historia.
+- Erros MUST ser tratados de forma previsivel, com mensagens claras.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Fluxo de Desenvolvimento
+
+- Especificacao, plano e tarefas devem refletir este documento.
+- Mudancas relevantes MUST passar por revisao antes de integrar na branch
+	principal.
+- Qualquer excecao aos principios MUST ser registrada com justificativa.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Esta constituicao prevalece sobre praticas locais. Alteracoes exigem PR com
+justificativa, impacto esperado e plano de migracao quando aplicavel. A
+versao segue semver: alteracoes de principios ou obrigacoes sao MAJOR,
+adicoes substantivas sao MINOR, ajustes de clareza sao PATCH. Revisoes de
+conformidade devem ocorrer em cada PR.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 0.2.0 | **Ratified**: TODO(RATIFICATION_DATE): data de ratificacao original nao informada | **Last Amended**: 2026-05-07
