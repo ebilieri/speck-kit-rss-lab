@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Logging;
 using RssReader.Application.Ports;
 using RssReader.Application.Services;
 
@@ -9,11 +10,11 @@ namespace RssReader.Application.UseCases;
 public sealed class ToggleArticleReadUseCase
 {
 	private readonly IArticleRepository _articleRepository;
-	private readonly Microsoft.Extensions.Logging.ILogger<ToggleArticleReadUseCase> _logger;
+	private readonly ILogger<ToggleArticleReadUseCase> _logger;
 
 	public ToggleArticleReadUseCase(
 		IArticleRepository articleRepository,
-		Microsoft.Extensions.Logging.ILogger<ToggleArticleReadUseCase> logger)
+		ILogger<ToggleArticleReadUseCase> logger)
 	{
 		_articleRepository = articleRepository;
 		_logger = logger;

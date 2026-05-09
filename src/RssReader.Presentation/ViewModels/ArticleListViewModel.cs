@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using Microsoft.Extensions.Logging;
 using RssReader.Application.Ports;
 using RssReader.Application.UseCases;
 
@@ -12,7 +13,7 @@ public sealed class ArticleListViewModel : ViewModelBase
 	private readonly ListArticlesUseCase _listArticlesUseCase;
 	private readonly ToggleArticleReadUseCase _toggleArticleReadUseCase;
 	private readonly IFeedRepository _feedRepository;
-	private readonly Microsoft.Extensions.Logging.ILogger<ArticleListViewModel> _logger;
+	private readonly ILogger<ArticleListViewModel> _logger;
 	private bool _isBusy;
 	private string? _statusMessage;
 	private FeedFilterItem? _selectedFeedFilter;

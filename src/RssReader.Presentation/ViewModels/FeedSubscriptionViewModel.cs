@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using Microsoft.Extensions.Logging;
 using RssReader.Application.Ports;
 using RssReader.Application.UseCases;
 
@@ -11,7 +12,7 @@ public sealed class FeedSubscriptionViewModel : ViewModelBase
 {
 	private readonly SubscribeFeedUseCase _subscribeFeedUseCase;
 	private readonly IFeedRepository _feedRepository;
-	private readonly Microsoft.Extensions.Logging.ILogger<FeedSubscriptionViewModel> _logger;
+	private readonly ILogger<FeedSubscriptionViewModel> _logger;
 	private string _feedUrl = string.Empty;
 	private string? _statusMessage;
 	private bool _isBusy;

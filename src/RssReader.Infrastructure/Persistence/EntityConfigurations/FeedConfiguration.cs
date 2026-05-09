@@ -14,9 +14,7 @@ public sealed class FeedConfiguration : IEntityTypeConfiguration<Feed>
 
 		var urlConverter = new ValueConverter<FeedUrl, string>(
 			url => url.Value,
-			value => FeedUrl.TryCreate(value, out var url, out _)
-				? url!
-				: throw new InvalidOperationException("Invalid feed URL."));
+			value => ParseFeedUrl(value));
 
 		builder.Property(feed => feed.Url)
 			.HasConversion(urlConverter)
@@ -29,5 +27,12 @@ public sealed class FeedConfiguration : IEntityTypeConfiguration<Feed>
 		builder.Property(feed => feed.LastFetchedAt);
 
 		builder.HasIndex(feed => feed.Url).IsUnique();
+	}
+
+	private static FeedUrl ParseFeedUrl(string value)
+	{
+		if (!FeedUrl.TryCreate(value, out var url, out _))
+			throw new InvalidOperationException("Invalid feed URL in database.");
+		return url!;
 	}
 }

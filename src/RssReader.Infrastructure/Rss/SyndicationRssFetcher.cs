@@ -5,6 +5,7 @@ using System.ServiceModel.Syndication;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml;
+using Microsoft.Extensions.Logging;
 using RssReader.Application.Ports;
 
 namespace RssReader.Infrastructure.Rss;
@@ -12,11 +13,11 @@ namespace RssReader.Infrastructure.Rss;
 public sealed class SyndicationRssFetcher : IRssFetcher
 {
 	private readonly HttpClient _httpClient;
-	private readonly Microsoft.Extensions.Logging.ILogger<SyndicationRssFetcher> _logger;
+	private readonly ILogger<SyndicationRssFetcher> _logger;
 
 	public SyndicationRssFetcher(
 		HttpClient httpClient,
-		Microsoft.Extensions.Logging.ILogger<SyndicationRssFetcher> logger)
+		ILogger<SyndicationRssFetcher> logger)
 	{
 		_httpClient = httpClient;
 		_logger = logger;

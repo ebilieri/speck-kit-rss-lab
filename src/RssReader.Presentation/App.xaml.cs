@@ -5,7 +5,7 @@ using RssReader.Infrastructure.Persistence;
 
 namespace RssReader.Presentation;
 
-public partial class App : Application
+public partial class App : Microsoft.Maui.Controls.Application
 {
 	private readonly AppShell _appShell;
 	private readonly DatabaseInitializer _databaseInitializer;

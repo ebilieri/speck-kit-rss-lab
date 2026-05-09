@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RssReader.Presentation.Views.ArticleListPage"
-             x:Name="ArticleListPage"
+             x:Name="ArticleListPageRoot"
              Title="Articles">
 
     <VerticalStackLayout Padding="16" Spacing="12">
@@ -23,7 +23,7 @@
         <CollectionView ItemsSource="{Binding Articles}">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Frame BorderColor="#E0E0E0" CornerRadius="10" Padding="10" Margin="0,4">
+                    <Border Stroke="#E0E0E0" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="10" Margin="0,4">
                         <VerticalStackLayout Spacing="6">
                             <Label Text="{Binding Title}" FontAttributes="Bold" />
                             <Label Text="{Binding FeedTitle}" FontSize="12" TextColor="Gray" />
@@ -38,10 +38,10 @@
                                 <Label.Text>Unread</Label.Text>
                             </Label>
                             <Button Text="Toggle read"
-                                    Command="{Binding Source={x:Reference ArticleListPage}, Path=BindingContext.ToggleReadCommand}"
+                                    Command="{Binding Source={x:Reference ArticleListPageRoot}, Path=BindingContext.ToggleReadCommand}"
                                     CommandParameter="{Binding Id}" />
                         </VerticalStackLayout>
-                    </Frame>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
