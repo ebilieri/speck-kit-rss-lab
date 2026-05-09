@@ -5,18 +5,26 @@
 **Status**: Draft  
 **Input**: User description: "Crie um aplicativo leitor de feeds RSS que permita aos usuarios se inscreverem em feeds por URL, visualizar artigos classificados do mais recente para o mais antigo e acompanhar o status de leitura/nao leitura. Os dados devem ser armazenados localmente no dispositivo."
 
+## Clarifications
+
+### Session 2026-05-09
+
+- Q: Como deve ser exibida a lista de artigos? → A: Ambas: padrao agregado com opcao de filtrar por feed.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Assinar feed e ver artigos recentes (Priority: P1)
 
 Como usuario, quero adicionar um feed por URL e ver os artigos ordenados do
-mais recente para o mais antigo, para acompanhar novidades rapidamente.
+mais recente para o mais antigo, com uma lista agregada por padrao e opcao de
+filtrar por feed, para acompanhar novidades rapidamente.
 
 **Why this priority**: Sem assinatura e listagem ordenada, o aplicativo nao gera
 valor imediato.
 
-**Independent Test**: Pode ser testado adicionando um feed valido e verificando
-que a lista exibe os artigos em ordem decrescente de data.
+**Independent Test**: Pode ser testado adicionando um feed valido, verificando
+que a lista agregada exibe os artigos em ordem decrescente de data e aplicando
+o filtro por feed.
 
 **Acceptance Scenarios**:
 
@@ -24,7 +32,9 @@ que a lista exibe os artigos em ordem decrescente de data.
    feed, **Then** o feed e salvo e seus artigos sao exibidos do mais recente
    para o mais antigo.
 2. **Given** um feed ja salvo, **When** o usuario abre o aplicativo, **Then** a
-   lista de artigos aparece ordenada por data decrescente.
+  lista de artigos aparece ordenada por data decrescente e agregada por padrao.
+3. **Given** multiplos feeds salvos, **When** o usuario aplica filtro por feed,
+  **Then** a lista mostra apenas artigos daquele feed em ordem decrescente.
 
 ---
 
@@ -79,6 +89,8 @@ confirmando que feeds e status permanecem.
 - **FR-002**: O sistema MUST validar a URL do feed e informar erro claro quando
   invalida.
 - **FR-003**: O sistema MUST listar artigos do mais recente para o mais antigo.
+- **FR-003a**: O sistema MUST exibir por padrao uma lista agregada de artigos e
+  permitir filtrar por feed.
 - **FR-004**: O sistema MUST permitir marcar artigos como lidos e nao lidos.
 - **FR-005**: O sistema MUST persistir localmente feeds, artigos e status de
   leitura no dispositivo.

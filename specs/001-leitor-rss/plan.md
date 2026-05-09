@@ -15,12 +15,6 @@ Clean Architecture e SOLID.
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
-
 **Language/Version**: C# on .NET 10
 **Primary Dependencies**: .NET MAUI, System.ServiceModel.Syndication, SQLite
   (via Microsoft.EntityFrameworkCore.Sqlite), Ganss.Xss (HtmlSanitizer)
@@ -63,12 +57,6 @@ specs/001-leitor-rss/
 ```
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```text
 src/
@@ -95,11 +83,3 @@ tests/
 **Structure Decision**: Multi-projeto em Clean Architecture para isolar
 dominio e infraestrutura, com aplicacao MAUI na camada de apresentacao.
 
-## Complexity Tracking
-
-> **Fill ONLY if Constitution Check has violations that must be justified**
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
