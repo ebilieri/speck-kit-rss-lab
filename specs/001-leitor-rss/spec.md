@@ -76,12 +76,20 @@ confirmando que feeds e status permanecem.
 
 ### Edge Cases
 
-- O que acontece quando a URL do feed e invalida?
-- Como o sistema se comporta quando o feed esta indisponivel?
-- O que acontece quando o feed nao possui artigos?
-- Como o sistema lida com tentativa de assinatura duplicada?
+- URL invalida: mostrar mensagem com causa e como corrigir, sem salvar.
+- Feed indisponivel: mostrar mensagem e manter dados locais existentes.
+- Feed sem artigos: exibir estado vazio com orientacao.
+- Assinatura duplicada: impedir nova entrada e informar ao usuario.
+- Itens com dados faltantes: usar placeholders para titulo/link/data.
 
 ## Requirements *(mandatory)*
+
+### Definitions
+
+- **Feed valido**: URL bem formada e conteudo com formato RSS/Atom parseavel.
+- **Lista agregada**: unica lista com artigos de todos os feeds assinados.
+- **Filtro por feed**: opcao de limitar a lista a um feed especifico.
+- **Erro claro**: mensagem visivel com causa e acao sugerida.
 
 ### Functional Requirements
 
@@ -96,6 +104,18 @@ confirmando que feeds e status permanecem.
   leitura no dispositivo.
 - **FR-006**: O sistema MUST carregar dados locais ao iniciar o aplicativo.
 - **FR-007**: O sistema MUST evitar assinaturas duplicadas para a mesma URL.
+- **FR-008**: O sistema MUST exibir estado vazio quando um feed nao possui artigos.
+- **FR-009**: O sistema MUST lidar com feed indisponivel exibindo mensagem e
+  mantendo dados locais existentes.
+- **FR-010**: O sistema MUST tratar itens com campos ausentes (titulo, link ou
+  data) exibindo placeholders quando necessario.
+- **FR-011**: O sistema MUST sanitizar HTML de resumo/descricao antes de exibir.
+- **FR-012**: O sistema MUST definir desempate na ordenacao por data usando a
+  data de importacao quando `PublishedAt` estiver ausente e, em seguida, titulo.
+- **FR-013**: O sistema MUST registrar eventos de operacoes principais
+  (assinatura, leitura, persistencia) sem dados sensiveis.
+- **FR-014**: O sistema MUST garantir que alternancias rapidas de leitura
+  resultem no ultimo estado escolhido pelo usuario.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -109,11 +129,22 @@ confirmando que feeds e status permanecem.
 
 - **SC-001**: Usuarios conseguem adicionar um feed valido em ate 1 minuto.
 - **SC-002**: A lista de artigos aparece ordenada corretamente em 100% das
-  verificacoes manuais.
+  verificacoes manuais, incluindo filtro por feed.
 - **SC-003**: Em 90% dos testes de usabilidade, usuarios marcam um artigo como
   lido sem ajuda.
 - **SC-004**: O status de leitura permanece apos reiniciar o aplicativo em 100%
   dos testes.
+- **SC-005**: A lista agregada com 1k itens carrega em ate 1s no dispositivo
+  alvo.
+
+## Non-Functional Requirements
+
+- **NFR-001**: O app SHOULD manter tempo de carregamento da lista agregada de
+  1k itens em ate 1s no dispositivo alvo.
+- **NFR-002**: O app SHOULD oferecer acessibilidade basica (foco visivel,
+  contraste suficiente e labels para controles principais).
+- **NFR-003**: Os dados permanecem locais; nao ha sincronizacao externa e nao
+  ha telemetria com dados pessoais.
 
 ## Assumptions
 
@@ -121,3 +152,5 @@ confirmando que feeds e status permanecem.
 - Os feeds seguem formatos comuns de mercado e estao acessiveis pela URL.
 - O escopo inicial nao inclui sincronizacao entre dispositivos.
 - A ordenacao usa a data informada pelo feed e o relogio do dispositivo.
+- O uso offline permite consultar dados persistidos localmente, sem novas
+  atualizacoes de feeds.
