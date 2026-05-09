@@ -89,6 +89,11 @@ public sealed class FeedSubscriptionViewModel : ViewModelBase
 			StatusMessage = "Feed subscribed successfully.";
 			await LoadFeedsAsync();
 		}
+		catch (Exception ex)
+		{
+			_logger.LogError(ex, "Unexpected error subscribing to feed");
+			StatusMessage = "An unexpected error occurred. Please try again.";
+		}
 		finally
 		{
 			IsBusy = false;

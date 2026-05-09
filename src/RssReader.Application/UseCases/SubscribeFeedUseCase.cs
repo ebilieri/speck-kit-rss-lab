@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Logging;
 using RssReader.Application.Ports;
 using RssReader.Application.Services;
 using RssReader.Domain.Entities;
@@ -16,19 +17,22 @@ public sealed class SubscribeFeedUseCase
 	private readonly IRssFetcher _rssFetcher;
 	private readonly IHtmlSanitizer _sanitizer;
 	private readonly IClock _clock;
+	private readonly ILogger<SubscribeFeedUseCase> _logger;
 
 	public SubscribeFeedUseCase(
 		IFeedRepository feedRepository,
 		IArticleRepository articleRepository,
 		IRssFetcher rssFetcher,
 		IHtmlSanitizer sanitizer,
-		IClock clock)
+		IClock clock,
+		ILogger<SubscribeFeedUseCase> logger)
 	{
 		_feedRepository = feedRepository;
 		_articleRepository = articleRepository;
 		_rssFetcher = rssFetcher;
 		_sanitizer = sanitizer;
 		_clock = clock;
+		_logger = logger;
 	}
 
 	public async Task<Result<SubscribeFeedResult>> ExecuteAsync(string url, CancellationToken cancellationToken)
@@ -49,8 +53,10 @@ public sealed class SubscribeFeedUseCase
 		{
 			fetchResult = await _rssFetcher.FetchAsync(feedUrl!.Value, cancellationToken);
 		}
-		catch
+		catch (Exception ex)
 		{
+			_logger.LogError(ex, "Feed fetch failed for {Url}: {ExceptionType} - {Message}",
+				feedUrl!.Value, ex.GetType().Name, ex.Message);
 			return Result<SubscribeFeedResult>.Failure(AppErrors.FetchFailed);
 		}
 

@@ -26,11 +26,17 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
 
-		builder.Services.AddSingleton<HttpClient>();
+		builder.Services.AddSingleton(_ =>
+		{
+			var client = new HttpClient();
+			client.DefaultRequestHeaders.UserAgent.ParseAdd(
+				"Mozilla/5.0 (compatible; RssReader/1.0; +https://github.com/ebilieri/speck-kit-rss-lab)");
+			return client;
+		});
 		builder.Services.AddSingleton<IClock, SystemClock>();
 		builder.Services.AddSingleton<IRssFetcher, SyndicationRssFetcher>();
 		builder.Services.AddSingleton<IHtmlSanitizer, HtmlSanitizerAdapter>();
-		builder.Services.AddSingleton<DatabaseInitializer>();
+		builder.Services.AddTransient<DatabaseInitializer>();
 
 		var dbPath = Path.Combine(FileSystem.AppDataDirectory, "rssreader.db");
 		builder.Services.AddDbContext<RssReaderDbContext>(options =>

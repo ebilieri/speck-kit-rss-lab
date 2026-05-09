@@ -20,18 +20,20 @@ public sealed class EfFeedRepository : IFeedRepository
 
 	public async Task<Feed?> GetByUrlAsync(FeedUrl url, CancellationToken cancellationToken)
 	{
-		var urlValue = url.Value;
 		return await _dbContext.Feeds
 			.AsNoTracking()
-			.FirstOrDefaultAsync(feed => EF.Property<string>(feed, "Url") == urlValue, cancellationToken);
+			.FirstOrDefaultAsync(feed => feed.Url == url, cancellationToken);
 	}
 
 	public async Task<IReadOnlyList<Feed>> ListAsync(CancellationToken cancellationToken)
 	{
-		return await _dbContext.Feeds
+		var feeds = await _dbContext.Feeds
 			.AsNoTracking()
-			.OrderBy(feed => feed.Title ?? feed.Url.Value)
 			.ToListAsync(cancellationToken);
+
+		return feeds
+			.OrderBy(feed => feed.Title ?? feed.Url.Value)
+			.ToList();
 	}
 
 	public async Task AddAsync(Feed feed, CancellationToken cancellationToken)
