@@ -1,0 +1,111 @@
+# Feature Specification: Leitor de RSS Local
+
+**Feature Branch**: `001-leitor-rss`  
+**Created**: 2026-05-07  
+**Status**: Draft  
+**Input**: User description: "Crie um aplicativo leitor de feeds RSS que permita aos usuarios se inscreverem em feeds por URL, visualizar artigos classificados do mais recente para o mais antigo e acompanhar o status de leitura/nao leitura. Os dados devem ser armazenados localmente no dispositivo."
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Assinar feed e ver artigos recentes (Priority: P1)
+
+Como usuario, quero adicionar um feed por URL e ver os artigos ordenados do
+mais recente para o mais antigo, para acompanhar novidades rapidamente.
+
+**Why this priority**: Sem assinatura e listagem ordenada, o aplicativo nao gera
+valor imediato.
+
+**Independent Test**: Pode ser testado adicionando um feed valido e verificando
+que a lista exibe os artigos em ordem decrescente de data.
+
+**Acceptance Scenarios**:
+
+1. **Given** um usuario sem assinaturas, **When** ele informa uma URL valida de
+   feed, **Then** o feed e salvo e seus artigos sao exibidos do mais recente
+   para o mais antigo.
+2. **Given** um feed ja salvo, **When** o usuario abre o aplicativo, **Then** a
+   lista de artigos aparece ordenada por data decrescente.
+
+---
+
+### User Story 2 - Marcar artigos como lidos/nao lidos (Priority: P2)
+
+Como usuario, quero marcar artigos como lidos ou nao lidos para acompanhar o
+que ja foi consumido.
+
+**Why this priority**: Ajuda a organizacao pessoal e melhora a experiencia
+contendo progresso de leitura.
+
+**Independent Test**: Pode ser testado marcando um artigo como lido e verificando
+que o status permanece apos fechar e reabrir o aplicativo.
+
+**Acceptance Scenarios**:
+
+1. **Given** uma lista de artigos, **When** o usuario marca um artigo como lido,
+   **Then** o status de leitura e atualizado e exibido na lista.
+2. **Given** um artigo marcado como lido, **When** o usuario altera para nao lido,
+   **Then** o status e atualizado imediatamente.
+
+---
+
+### User Story 3 - Persistencia local das assinaturas e status (Priority: P3)
+
+Como usuario, quero que assinaturas e status de leitura sejam armazenados
+localmente para manter meus dados no dispositivo.
+
+**Why this priority**: A persistencia local garante continuidade de uso mesmo
+sem conexao e atende ao requisito de dados locais.
+
+**Independent Test**: Pode ser testado fechando e reabrindo o aplicativo e
+confirmando que feeds e status permanecem.
+
+**Acceptance Scenarios**:
+
+1. **Given** feeds e artigos com status definidos, **When** o usuario reinicia o
+   aplicativo, **Then** os dados locais sao carregados sem perda.
+
+### Edge Cases
+
+- O que acontece quando a URL do feed e invalida?
+- Como o sistema se comporta quando o feed esta indisponivel?
+- O que acontece quando o feed nao possui artigos?
+- Como o sistema lida com tentativa de assinatura duplicada?
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+- **FR-001**: O sistema MUST permitir que usuarios se inscrevam em feeds por URL.
+- **FR-002**: O sistema MUST validar a URL do feed e informar erro claro quando
+  invalida.
+- **FR-003**: O sistema MUST listar artigos do mais recente para o mais antigo.
+- **FR-004**: O sistema MUST permitir marcar artigos como lidos e nao lidos.
+- **FR-005**: O sistema MUST persistir localmente feeds, artigos e status de
+  leitura no dispositivo.
+- **FR-006**: O sistema MUST carregar dados locais ao iniciar o aplicativo.
+- **FR-007**: O sistema MUST evitar assinaturas duplicadas para a mesma URL.
+
+### Key Entities *(include if feature involves data)*
+
+- **Feed**: Representa uma assinatura de feed com URL e informacoes basicas.
+- **Artigo**: Representa um item do feed com titulo, data e link.
+- **Status de Leitura**: Representa se um artigo esta lido ou nao lido.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: Usuarios conseguem adicionar um feed valido em ate 1 minuto.
+- **SC-002**: A lista de artigos aparece ordenada corretamente em 100% das
+  verificacoes manuais.
+- **SC-003**: Em 90% dos testes de usabilidade, usuarios marcam um artigo como
+  lido sem ajuda.
+- **SC-004**: O status de leitura permanece apos reiniciar o aplicativo em 100%
+  dos testes.
+
+## Assumptions
+
+- O aplicativo e de uso individual no dispositivo (sem contas ou multiusuario).
+- Os feeds seguem formatos comuns de mercado e estao acessiveis pela URL.
+- O escopo inicial nao inclui sincronizacao entre dispositivos.
+- A ordenacao usa a data informada pelo feed e o relogio do dispositivo.
