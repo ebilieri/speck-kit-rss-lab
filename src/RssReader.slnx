@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="../tests/RssReader.IntegrationTests/RssReader.IntegrationTests.csproj" />
+  <Project Path="../tests/RssReader.UnitTests/RssReader.UnitTests.csproj" />
+  <Project Path="RssReader.Application/RssReader.Application.csproj" />
+  <Project Path="RssReader.Domain/RssReader.Domain.csproj" />
+  <Project Path="RssReader.Infrastructure/RssReader.Infrastructure.csproj" />
+  <Project Path="RssReader.Presentation/RssReader.Presentation.csproj" />
+</Solution>
